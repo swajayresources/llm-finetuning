@@ -1,0 +1,522 @@
+Greedy decoding ON (--greedy): setting bs=1, n_samples=1, temperature=0
+Initializing a decoder model: qwen3_pipeline/checkpoint/merged ...
+INFO 02-12 03:11:12 [utils.py:261] non-default args: {'dtype': 'bfloat16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'disable_log_stats': True, 'model': 'qwen3_pipeline/checkpoint/merged'}
+INFO 02-12 03:11:12 [model.py:541] Resolved architecture: Qwen3ForCausalLM
+INFO 02-12 03:11:12 [model.py:1561] Using max model len 2048
+INFO 02-12 03:11:12 [scheduler.py:226] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 02-12 03:11:12 [vllm.py:624] Asynchronous scheduling is enabled.
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:13 [core.py:96] Initializing a V1 LLM engine (v0.15.0) with config: model='qwen3_pipeline/checkpoint/merged', speculative_config=None, tokenizer='qwen3_pipeline/checkpoint/merged', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=qwen3_pipeline/checkpoint/merged, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer'], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': True, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': True}, 'local_cache_dir': None}
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:15 [parallel_state.py:1212] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.17.0.5:58151 backend=nccl
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:15 [parallel_state.py:1423] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:16 [gpu_model_runner.py:4021] Starting to load model qwen3_pipeline/checkpoint/merged...
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:16 [cuda.py:364] Using FLASH_ATTN attention backend out of potential backends: ('FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION')
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:18 [default_loader.py:291] Loading weights took 1.91 seconds
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:19 [gpu_model_runner.py:4118] Model loading took 7.56 GiB memory and 2.523701 seconds
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:26 [backends.py:805] Using cache directory: /root/.cache/vllm/torch_compile_cache/90177c6220/rank_0_0/backbone for vLLM's torch.compile
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:26 [backends.py:865] Dynamo bytecode transform time: 6.71 s
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:33 [backends.py:267] Directly load the compiled graph(s) for compile range (1, 8192) from the cache, took 3.705 s
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:33 [monitor.py:34] torch.compile takes 10.42 s in total
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:34 [gpu_worker.py:356] Available KV cache memory: 62.31 GiB
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:34 [kv_cache_utils.py:1307] GPU KV cache size: 453,696 tokens
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:34 [kv_cache_utils.py:1312] Maximum concurrency for 2,048 tokens per request: 221.53x
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:38 [gpu_model_runner.py:5051] Graph capturing finished in 4 secs, took 0.62 GiB
+[0;36m(EngineCore_DP0 pid=5961)[0;0m INFO 02-12 03:11:38 [core.py:272] init engine (profile, create kv cache, warmup model) took 18.89 seconds
+INFO 02-12 03:11:39 [llm.py:343] Supported tasks: ['generate']
+Sanitized code outputs will be saved to evalplus_results/mbpp/qwen3_pipeline--checkpoint--merged_vllm_temp_0.0.jsonl
+Raw outputs will be saved to evalplus_results/mbpp/qwen3_pipeline--checkpoint--merged_vllm_temp_0.0.raw.jsonl
+Downloading dataset from https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz
+Codegen: Mbpp/2 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/3 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/4 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/6 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/7 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/8 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/9 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/11 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/12 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/14 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/16 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/17 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/18 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/19 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/20 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/56 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/57 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/58 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/59 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/61 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/62 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/63 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/64 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/65 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/66 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/67 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/68 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/69 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/70 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/71 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/72 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/74 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/75 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/77 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/79 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/80 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/82 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/84 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/85 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/86 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/87 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/88 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/89 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/90 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/91 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/92 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/93 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/94 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/95 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/96 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/97 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/98 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/99 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/100 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/101 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/102 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/103 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/104 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/105 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/106 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/108 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/109 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/111 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/113 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/116 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/118 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/119 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/120 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/123 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/124 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/125 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/126 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/127 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/128 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/129 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/130 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/131 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/132 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/133 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/135 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/137 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/138 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/139 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/140 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/141 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/142 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/145 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/160 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/161 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/162 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/165 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/166 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/167 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/168 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/170 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/171 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/172 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/222 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/223 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/224 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/226 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/227 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/230 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/232 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/233 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/234 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/235 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/237 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/238 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/239 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/240 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/242 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/244 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/245 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/247 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/250 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/251 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/252 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/253 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/255 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/256 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/257 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/259 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/260 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/261 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/262 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/264 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/265 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/266 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/267 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/268 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/269 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/270 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/271 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/272 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/273 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/274 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/276 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/277 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/278 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/279 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/280 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/281 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/282 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/283 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/284 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/285 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/286 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/287 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/290 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/292 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/293 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/294 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/296 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/297 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/299 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/300 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/301 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/305 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/306 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/308 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/309 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/310 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/311 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/312 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/388 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/389 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/390 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/391 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/392 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/394 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/395 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/397 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/398 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/404 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/405 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/406 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/409 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/410 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/412 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/413 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/414 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/415 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/418 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/419 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/420 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/421 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/422 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/424 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/425 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/426 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/427 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/428 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/429 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/430 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/432 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/433 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/435 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/436 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/437 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/439 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/440 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/441 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/445 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/446 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/447 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/448 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/450 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/451 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/453 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/454 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/455 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/456 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/457 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/458 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/459 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/460 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/462 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/463 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/465 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/468 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/470 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/471 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/472 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/473 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/474 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/475 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/476 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/477 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/478 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/479 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/554 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/555 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/556 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/557 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/558 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/559 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/560 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/562 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/563 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/564 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/565 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/566 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/567 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/568 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/569 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/572 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/573 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/576 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/577 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/578 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/579 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/580 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/581 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/583 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/585 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/586 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/587 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/588 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/589 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/590 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/591 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/592 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/593 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/594 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/596 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/597 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/598 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/599 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/600 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/602 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/603 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/604 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/605 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/606 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/607 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/608 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/610 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/611 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/612 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/614 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/615 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/616 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/618 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/619 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/620 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/622 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/623 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/624 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/626 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/628 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/629 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/630 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/631 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/632 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/633 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/635 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/637 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/638 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/639 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/641 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/643 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/644 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/720 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/721 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/722 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/723 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/724 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/725 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/726 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/728 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/730 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/731 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/732 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/733 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/734 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/735 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/736 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/737 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/739 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/740 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/741 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/742 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/743 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/744 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/745 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/748 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/749 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/750 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/751 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/752 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/753 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/754 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/755 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/757 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/758 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/759 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/760 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/762 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/763 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/764 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/765 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/766 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/767 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/769 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/770 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/771 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/772 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/773 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/775 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/777 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/778 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/780 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/781 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/782 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/784 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/785 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/786 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/787 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/788 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/790 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/791 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/792 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/793 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/794 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/796 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/797 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/798 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/799 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/800 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/801 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/803 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/804 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/805 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/806 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/807 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/808 @ qwen3_pipeline/checkpoint/merged
+Codegen: Mbpp/809 @ qwen3_pipeline/checkpoint/merged
+mbpp •100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 378/378 • 0:04:19
+Computing expected output...
+Expected outputs computed in 37.63s
+Reading samples...
+mbpp (base tests)
+pass@1:	0.582
+mbpp+ (base + extra tests)
+pass@1:	0.508
+
+
+=== STDERR ===
+
+The tokenizer you are loading from 'qwen3_pipeline/checkpoint/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  1.47it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.22it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:01<00:00,  1.25it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:02, 22.59it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:01, 23.81it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:01, 24.07it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:01, 24.66it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:00<00:01, 24.46it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:00<00:01, 25.62it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:00<00:01, 26.88it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:00<00:00, 27.37it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:01<00:00, 27.32it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:01<00:00, 27.69it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:01<00:00, 28.05it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:01<00:00, 28.04it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:01<00:00, 28.24it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:01<00:00, 28.40it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:01<00:00, 28.68it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:01<00:00, 28.68it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 26.06it/s]
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:01<00:00, 26.67it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m 
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (decode, FULL):   9%|▊         | 3/35 [00:00<00:01, 25.28it/s]
+Capturing CUDA graphs (decode, FULL):  20%|██        | 7/35 [00:00<00:00, 28.64it/s]
+Capturing CUDA graphs (decode, FULL):  31%|███▏      | 11/35 [00:00<00:00, 29.53it/s]
+Capturing CUDA graphs (decode, FULL):  43%|████▎     | 15/35 [00:00<00:00, 29.85it/s]
+Capturing CUDA graphs (decode, FULL):  54%|█████▍    | 19/35 [00:00<00:00, 30.07it/s]
+Capturing CUDA graphs (decode, FULL):  66%|██████▌   | 23/35 [00:00<00:00, 30.17it/s]
+Capturing CUDA graphs (decode, FULL):  77%|███████▋  | 27/35 [00:00<00:00, 30.38it/s]
+Capturing CUDA graphs (decode, FULL):  89%|████████▊ | 31/35 [00:01<00:00, 30.23it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 30.33it/s]
+Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 29.93it/s]
+[0;36m(EngineCore_DP0 pid=5961)[0;0m The tokenizer you are loading from 'qwen3_pipeline/checkpoint/merged' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+<string>:9: SyntaxWarning: invalid escape sequence '\w'
+<string>:9: SyntaxWarning: invalid escape sequence '\w'
+<string>:8: SyntaxWarning: invalid escape sequence '\.'
+<string>:8: SyntaxWarning: invalid escape sequence '\.'
+
+0it [00:00, ?it/s]
+1it [00:01,  1.85s/it]
+378it [00:01, 201.52it/s]
+
+  0%|          | 0/378 [00:00<?, ?it/s]
+  0%|          | 1/378 [00:01<08:38,  1.38s/it]
+  1%|          | 2/378 [00:01<03:58,  1.57it/s]
+  2%|▏         | 6/378 [00:01<01:14,  4.99it/s]
+  2%|▏         | 8/378 [00:01<00:54,  6.80it/s]
+  3%|▎         | 11/378 [00:01<00:36, 10.06it/s]
+  5%|▌         | 19/378 [00:02<00:16, 21.91it/s]
+ 10%|█         | 39/378 [00:02<00:05, 56.53it/s]
+ 13%|█▎        | 48/378 [00:02<00:06, 54.12it/s]
+ 15%|█▍        | 56/378 [00:08<01:11,  4.52it/s]
+ 32%|███▏      | 120/378 [00:11<00:22, 11.52it/s]
+ 33%|███▎      | 125/378 [00:11<00:21, 11.79it/s]
+ 34%|███▍      | 129/378 [00:11<00:20, 12.23it/s]
+ 37%|███▋      | 138/378 [00:11<00:16, 14.90it/s]
+ 39%|███▉      | 148/378 [00:11<00:12, 18.82it/s]
+ 41%|████▏     | 156/378 [00:11<00:09, 22.66it/s]
+ 43%|████▎     | 163/378 [00:12<00:08, 26.43it/s]
+ 45%|████▍     | 170/378 [00:12<00:07, 28.65it/s]
+ 47%|████▋     | 176/378 [00:12<00:06, 31.85it/s]
+ 48%|████▊     | 182/378 [00:13<00:13, 14.76it/s]
+ 49%|████▉     | 187/378 [00:13<00:11, 16.19it/s]
+ 51%|█████     | 191/378 [00:13<00:12, 15.56it/s]
+ 51%|█████▏    | 194/378 [00:14<00:10, 16.98it/s]
+ 52%|█████▏    | 198/378 [00:14<00:09, 19.75it/s]
+ 54%|█████▎    | 203/378 [00:14<00:07, 24.27it/s]
+ 55%|█████▍    | 207/378 [00:14<00:07, 23.37it/s]
+ 57%|█████▋    | 216/378 [00:14<00:04, 35.33it/s]
+ 58%|█████▊    | 221/378 [00:14<00:04, 37.64it/s]
+ 60%|█████▉    | 226/378 [00:15<00:10, 14.56it/s]
+ 65%|██████▌   | 246/378 [00:15<00:04, 30.63it/s]
+ 67%|██████▋   | 252/378 [00:15<00:04, 30.38it/s]
+ 68%|██████▊   | 257/378 [00:16<00:04, 26.29it/s]
+ 69%|██████▉   | 261/378 [00:16<00:04, 27.41it/s]
+ 70%|███████   | 265/378 [00:16<00:04, 25.99it/s]
+ 72%|███████▏  | 271/378 [00:16<00:03, 30.81it/s]
+ 73%|███████▎  | 275/378 [00:16<00:03, 27.30it/s]
+ 74%|███████▍  | 279/378 [00:17<00:03, 25.93it/s]
+ 75%|███████▍  | 283/378 [00:17<00:03, 28.43it/s]
+ 77%|███████▋  | 290/378 [00:17<00:02, 30.16it/s]
+ 78%|███████▊  | 294/378 [00:17<00:04, 18.13it/s]
+ 79%|███████▉  | 299/378 [00:18<00:04, 19.51it/s]
+ 80%|███████▉  | 302/378 [00:18<00:04, 18.64it/s]
+ 81%|████████  | 305/378 [00:18<00:03, 19.87it/s]
+ 83%|████████▎ | 312/378 [00:18<00:02, 25.14it/s]
+ 84%|████████▍ | 318/378 [00:18<00:01, 31.22it/s]
+ 86%|████████▌ | 326/378 [00:18<00:01, 40.70it/s]
+ 88%|████████▊ | 331/378 [00:18<00:01, 35.28it/s]
+ 89%|████████▉ | 337/378 [00:19<00:01, 39.99it/s]
+ 91%|█████████ | 343/378 [00:19<00:00, 42.34it/s]
+ 94%|█████████▎| 354/378 [00:19<00:00, 57.13it/s]
+ 96%|█████████▌| 363/378 [00:19<00:00, 64.47it/s]
+ 98%|█████████▊| 372/378 [00:19<00:00, 68.69it/s]
+100%|██████████| 378/378 [00:22<00:00, 16.99it/s]
